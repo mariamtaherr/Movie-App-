@@ -1,19 +1,25 @@
-# React + Vite
+# Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React movie discovery app built with Vite, React, React Router, Tailwind CSS, Zustand, and TMDB.
 
-Currently, two official plugins are available:
+## Features
+- Browse popular movies from TMDB.
+- Open movie details through a dynamic route.
+- Loading and error states for API requests.
+- Responsive movie cards.
+- Light/dark theme saved in local storage with Zustand persist.
+- A fallback 404 page.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
+1. Install dependencies: `npm install`
+2. Create a `.env` file in the project root (next to `package.json`):
+   ```env
+   VITE_API_URL=https://api.themoviedb.org/3
+   VITE_TMDB_TOKEN=YOUR_TMDB_READ_ACCESS_TOKEN
+   ```
+   You can use `.env.example` as a template. Do not commit your real `.env` file.
+3. Run: `npm run dev`
+4. Build: `npm run build`
 
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API
+Movie data is provided by The Movie Database (TMDB), using its popular movies and movie details endpoints.
