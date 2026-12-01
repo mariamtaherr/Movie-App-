@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-const API_URL = import.meta.env.VITE_API_URL || "https://api.themoviedb.org/3";
-const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
+import { fetchTMDB } from "../lib/tmdb";
+
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 const MovieDetails = () => {
@@ -11,25 +11,29 @@ const MovieDetails = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchMovie = async () => {
+    let isMounted = true;
+
+    const loadMovie = async () => {
       try {
         setLoading(true);
         setError("");
-        if (!TOKEN) throw new Error("TMDB token is missing. Add VITE_TMDB_TOKEN to your .env file.");
-        const response = await fetch(`${API_URL}/movie/${id}`, { headers: { Authorization: `Bearer ${TOKEN}`, accept: "application/json" } });
-        if (!response.ok) throw new Error("Could not load this movie.");
-        setMovie(await response.json());
+        const data = await fetchTMDB(`/movie/${id}`);
+        if (isMounted) setMovie(data);
       } catch (err) {
-        setError(err.message || "Something went wrong.");
+        if (isMounted) setError(err.message || "Something went wrong.");
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
-    fetchMovie();
+
+    loadMovie();
+    return () => {
+      isMounted = false;
+    };
   }, [id]);
 
   if (loading) return <p className="py-16 text-center text-gray-500">Loading movie details...</p>;
-  if (error) return <section className="py-12 text-center"><p className="mb-6 text-red-600 dark:text-red-400">{error}</p><Link to="/" className="font-semibold text-indigo-600 hover:underline">Back to Home</Link></section>;
+  if (error) return <section className="py-12 text-center"><p role="alert" className="mb-6 text-red-600 dark:text-red-400">{error}</p><Link to="/" className="font-semibold text-indigo-600 hover:underline">Back to Home</Link></section>;
   if (!movie) return null;
 
   return (
@@ -51,4 +55,5 @@ const MovieDetails = () => {
     </section>
   );
 };
+
 export default MovieDetails;
